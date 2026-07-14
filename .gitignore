@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+
+# Графики в reports/ НЕ игнорируются: ТЗ требует скриншоты графиков в README,
+# поэтому они коммитятся в репозиторий. Игнорируется только JSON-отчёт прогона.
+reports/package_report.json

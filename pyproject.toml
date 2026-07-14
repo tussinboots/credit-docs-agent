@@ -1,0 +1,41 @@
+[project]
+name = "doc-agent"
+version = "0.1.0"
+description = "AI-агент проверки целевого использования льготных кредитов"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+llm = [
+    "langchain-core>=0.3",
+    "langchain-gigachat>=0.3",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+doc-agent = "doc_agent.cli:cli"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --doctest-modules --ignore=src/doc_agent/cli.py --ignore=src/doc_agent/plots.py"
+
+[tool.ruff]
+line-length = 90
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "ANN", "B", "C4", "SIM"]
+ignore = ["ANN101", "ANN102"]
